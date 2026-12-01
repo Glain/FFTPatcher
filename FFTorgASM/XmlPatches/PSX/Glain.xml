@@ -4592,10 +4592,13 @@
     </Patch>
     <Patch name="Double JP Gain">
         <Location file="BATTLE_BIN" offset="17E944" mode="ASM" offsetMode="RAM">
-                lbu     v0, 5(s2)
+            lbu   t0, 5(s2)
         </Location>
         <Location file="BATTLE_BIN" offset="17E954" mode="ASM" offsetMode="RAM">
-                sll     s1, s1, 1
+            sll   s1, s1, 1
+        </Location>
+        <Location file="BATTLE_BIN" offset="17E95C" mode="ASM" offsetMode="RAM">
+            andi  s3, t0, 0x30
         </Location>
     </Patch>
     <Patch name="Equippable R/S/M only limited by job innates">
